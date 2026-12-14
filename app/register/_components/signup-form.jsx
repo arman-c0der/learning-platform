@@ -46,7 +46,7 @@ export function SignupForm({ role }) {
           lastName,
           email,
           password,
-          userRole,
+          role:userRole,
         }),
       });
 

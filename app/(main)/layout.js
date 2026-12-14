@@ -8,10 +8,11 @@ import Link from "next/link";
 import { SessionProvider } from "next-auth/react";
 
 const navLinks = [
-  { title: "Features", href: "/" },
-  { title: "Pricing", href: "/" },
-  { title: "Blog", href: "/" },
-  { title: "Documentation", href: "/" },
+    { title: "Home", href: "/" },
+  // { title: "Features", href: "/" },
+  // { title: "Pricing", href: "/" },
+  // { title: "Blog", href: "/" },
+  // { title: "Documentation", href: "/" },
 ];
 
 const MainLayout = ({ children }) => {

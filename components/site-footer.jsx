@@ -79,7 +79,7 @@ export const SiteFooter = () => {
                 </Link>
               </li>
 
-              <li>
+              {/* <li>
                 <Link
                   href="/courses"
                   className="text-purple-300/70 hover:text-purple-300 transition-colors"
@@ -104,7 +104,7 @@ export const SiteFooter = () => {
                 >
                   Contact
                 </Link>
-              </li>
+              </li> */}
             </ul>
           </div>
 

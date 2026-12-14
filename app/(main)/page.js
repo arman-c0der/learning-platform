@@ -28,14 +28,14 @@ const HomePage = async () => {
                                 Explore courses across a wide range of topics
                             </p>
                         </div>
-
+{/* 
                         <Link
-                            href="/categories"
+                            href=""
                             className="group flex items-center gap-1.5 whitespace-nowrap text-sm font-medium text-purple-300 transition-colors hover:text-purple-100"
                         >
                             Browse All
                             <ArrowRightIcon className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
-                        </Link>
+                        </Link> */}
                     </div>
 
                     <CategoriesGrid categories={categories} />

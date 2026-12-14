@@ -11,12 +11,12 @@ export default function HeroSection() {
         {/* Purple blur glow background */}
         <motion.div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 -z-10 flex items-center justify-center"
+          className="pointer-events-none absolute inset-0 -z-10 flex items-center justify-center "
           initial={{ opacity: 0, scale: 0.8 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.8, ease: "easeOut" }}
         >
-          <div className="h-[500px] w-[500px] rounded-full bg-purple-600/30 blur-[120px]" />
+          <div className="h-[500px] w-[500px] rounded-full bg-purple-600/30 blur-[120px] " />
         </motion.div>
 
         {/* Welcome Badge */}

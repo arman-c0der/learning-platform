@@ -1,4 +1,6 @@
 import mongoose, { Schema } from "mongoose";
+console.log("Mongoose:", mongoose);
+console.log("Mongoose models:", mongoose.models);
 
 const userSchema = new Schema({
     firstName: {
@@ -33,10 +35,7 @@ const userSchema = new Schema({
         required: false,
         type: Object,
     },
-    password: {
-    required: false,   // Google ইউজারের পাসওয়ার্ড নেই
-    type: String,
-},
+  
     profilePicture: {
         required: false,
         type: String,

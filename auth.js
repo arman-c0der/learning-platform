@@ -44,6 +44,8 @@ export const {
                     role: user.role,
                     profilePicture: user.profilePicture,
                 };
+              
+              
             },
         }),
         GoogleProvider({

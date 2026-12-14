@@ -10,26 +10,22 @@ import { hasEnrollmentForCourse } from "@/queries/enrollments";
 import { getUserByEmail } from "@/queries/users";
 import { auth } from "@/auth";
 
-import { redirect } from "next/navigation";
-
 const CourseDetailsIntro = async ({ course }) => {
     const session = await auth();
+    const loggedInUser = session?.user?.email ? await getUserByEmail(session.user.email) : null;
 
-    const loggedInUser = await getUserByEmail(session?.user?.email);
+    // ইউজার লগইন করা আছে কি না চেক করার জন্য
+    const isLggedIn = Boolean(loggedInUser);
 
-    const hasEnrollment = await hasEnrollmentForCourse(
-        course?.id,
-        loggedInUser?.id
-    );
+    const hasEnrollment = isLggedIn 
+        ? await hasEnrollmentForCourse(course?.id, loggedInUser?.id) 
+        : false;
 
     return (
         <div className="overflow-x-hidden bg-[#0a0512]">
             <section className="relative pt-16 sm:pt-24">
                 {/* Ambient purple glow */}
-                <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-x-0 top-0 -z-10 flex justify-center overflow-hidden"
-                >
+                <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 -z-10 flex justify-center overflow-hidden">
                     <div className="h-[400px] w-[600px] rounded-full bg-purple-600/25 blur-[120px]" />
                 </div>
 
@@ -66,7 +62,8 @@ const CourseDetailsIntro = async ({ course }) => {
                                     Access Course
                                 </Link>
                             ) : (
-                                <EnrollCourse courseId={course?.id} />
+                                // এখানে isLggedIn প্রপটি পাস করে দিলাম
+                                <EnrollCourse courseId={course?.id} isLggedIn={isLggedIn} />
                             )}
 
                             <Link
@@ -86,39 +83,32 @@ const CourseDetailsIntro = async ({ course }) => {
                     </div>
                 </div>
 
-              <div className="mt-12 pb-16">
-    <div className="container">
-        <div className="relative mx-auto lg:max-w-3xl">
-            {/* Gradient glow behind card */}
-            <div
-                aria-hidden="true"
-                className="absolute -inset-4 -z-10 rounded-3xl bg-gradient-to-r from-purple-600/20 via-fuchsia-500/20 to-purple-600/20 blur-2xl"
-            />
-
-            {/* Card frame */}
-            <div className="rounded-2xl border border-purple-900/50 bg-[#0f0720] p-3 shadow-[0_20px_60px_-15px_rgba(168,85,247,0.35)] sm:p-4">
-                {/* Browser-style top bar */}
-                <div className="mb-3 flex items-center gap-2 px-1">
-                    <span className="h-2.5 w-2.5 rounded-full bg-red-500/70" />
-                    <span className="h-2.5 w-2.5 rounded-full bg-yellow-500/70" />
-                    <span className="h-2.5 w-2.5 rounded-full bg-green-500/70" />
+                {/* Thumbnail section */}
+                <div className="mt-12 pb-16">
+                    <div className="container">
+                        <div className="relative mx-auto lg:max-w-3xl">
+                            <div aria-hidden="true" className="absolute -inset-4 -z-10 rounded-3xl bg-gradient-to-r from-purple-600/20 via-fuchsia-500/20 to-purple-600/20 blur-2xl" />
+                            <div className="rounded-2xl border border-purple-900/50 bg-[#0f0720] p-3 shadow-[0_20px_60px_-15px_rgba(168,85,247,0.35)] sm:p-4">
+                                <div className="mb-3 flex items-center gap-2 px-1">
+                                    <span className="h-2.5 w-2.5 rounded-full bg-red-500/70" />
+                                    <span className="h-2.5 w-2.5 rounded-full bg-yellow-500/70" />
+                                    <span className="h-2.5 w-2.5 rounded-full bg-green-500/70" />
+                                </div>
+                                <div className="relative overflow-hidden rounded-lg border border-purple-900/40">
+                                    User-Thumbnail
+                                    <Image
+                                        className="w-full object-cover"
+                                        width={768}
+                                        height={463}
+                                        src={`/assets/images/courses/${course?.thumbnail}`}
+                                        alt={course?.title || "Course thumbnail"}
+                                    />
+                                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0a0512]/30 via-transparent to-transparent" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
-
-                {/* Image */}
-                <div className="relative overflow-hidden rounded-lg border border-purple-900/40">
-                    <Image
-                        className="w-full object-cover"
-                        width={768}
-                        height={463}
-                        src={`/assets/images/courses/${course?.thumbnail}`}
-                        alt={course?.title || "Course thumbnail"}
-                    />
-                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0a0512]/30 via-transparent to-transparent" />
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
             </section>
         </div>
     );

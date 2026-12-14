@@ -33,7 +33,7 @@ const CategoriesGrid = ({ categories }) => {
                 <motion.div key={category.id} variants={item}>
                     <Link
                         href={`/categories/${category.id}`}
-                        className="group relative flex flex-col items-center gap-4 overflow-hidden rounded-2xl border border-purple-900/40 bg-[#0f0720] p-6 text-center transition-all duration-300 hover:-translate-y-1 hover:border-purple-500/50 hover:shadow-[0_8px_30px_-8px_rgba(168,85,247,0.35)]"
+                        className="group relative flex  flex-col items-center gap-4 overflow-hidden rounded-2xl border border-purple-900/40 bg-[#0f0720] p-6 text-center transition-all duration-300 hover:-translate-y-1 hover:border-purple-500/50 hover:shadow-[0_8px_30px_-8px_rgba(168,85,247,0.35)]"
                     >
                         <div className="pointer-events-none absolute inset-0 -z-10 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
                             <div className="absolute left-1/2 top-0 h-24 w-24 -translate-x-1/2 -translate-y-1/2 rounded-full bg-purple-600/30 blur-2xl" />

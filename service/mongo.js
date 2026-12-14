@@ -5,7 +5,7 @@ import mongoose from "mongoose";
 
 const MONGODB_URI = process.env.MONGODB_URI;
 
-("=== MONGODB_URI CHECK ===", MONGODB_URI);
+
 
 if (!MONGODB_URI) {
   throw new Error("MONGODB_URI is not defined in .env");
@@ -19,7 +19,6 @@ if (!cached) {
 
 export async function dbConnect() {
   if (cached.conn) {
-    ("✅ Using cached connection");
     return cached.conn;
   }
 
@@ -29,8 +28,7 @@ export async function dbConnect() {
     };
 
     cached.promise = mongoose.connect(MONGODB_URI, opts).then((mongooseInstance) => {
-      ("✅ MongoDB connected successfully");
-      console.log("MongoDB connection state:", mongooseInstance.connection.readyState);
+    
       return mongooseInstance;
     });
   }
